@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butchers on the Green & Village Butchers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#163a63;
+  --light-blue:#1f4d82;
+  --red:#7a1f1f;
+  --gold:#c6a75e;
+  --light:#f6f7f9;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Inter',sans-serif;background:var(--light);color:#1f2933;scroll-behavior:smooth;}
+header{position:sticky;top:0;background:var(--blue);color:white;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;z-index:1000;}
+header h1{font-family:'Playfair Display',serif;font-weight:400;font-size:1.9rem;}
+nav{position:relative;}
+nav ul{display:flex;gap:18px;list-style:none;transition:all .3s ease;}
+nav a{color:white;text-decoration:none;font-weight:400;padding:6px 12px;border-radius:6px;cursor:pointer;transition:all .3s ease;}
+nav a:hover, nav a.active{background:rgba(255,255,255,.18);}
+.menu-toggle{display:none;cursor:pointer;font-size:1.2rem;background:rgba(255,255,255,.15);padding:6px 10px;border-radius:6px;}
+section{display:none;max-width:1100px;margin:auto;padding:70px 24px;animation:fadeSlide 0.7s cubic-bezier(.22,1,.36,1);}
+section.active{display:block;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(35px) scale(0.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+.hero{height:340px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:white;margin-bottom:60px;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);}
+.hero h2{position:relative;z-index:1;font-family:'Playfair Display',serif;font-weight:400;font-size:2.4rem;text-align:center;}
+h2{font-family:'Playfair Display',serif;font-weight:400;font-size:2.2rem;margin-bottom:18px;}
+p{line-height:1.85;font-weight:300;max-width:850px;margin-bottom:22px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:40px;}
+.card{background:white;padding:28px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.06);transition:transform 0.45s cubic-bezier(.22,1,.36,1),box-shadow 0.45s cubic-bezier(.22,1,.36,1);}
+.card:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(0,0,0,.14);}
+.village{background:#faf6f3;}
+.village h2{color:var(--red);}
+.village .card{border-left:6px solid var(--gold);}
+
+/* Logo reveal animation */
+.green-logo, .village-logo-container img{opacity:0;transform:translateY(-20px);transition:opacity 1s ease, transform 1s ease;}
+.show-logo{opacity:1;transform:translateY(0);}
+
+/* Logos */
+.green-logo {max-width:400px;width:100%;display:block;margin:0 auto 30px auto;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,0.08);}
+.village-logo-container{position:relative;margin-bottom:35px;max-width:350px;margin-left:auto;margin-right:auto;height:120px;border-radius:14px;overflow:hidden;}
+.village-logo-container::before{content:"";position:absolute;inset:0;background:var(--red);}
+.village-logo-container img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:translateY(-15px);transition:opacity 1s ease, transform 1s ease;}
+.village-logo-container.show img{opacity:1;transform:translateY(0);}
+
+/* Village about button */
+.village-about-btn{display:inline-block;margin:16px 0;padding:10px 22px;background:var(--red);color:white;border:none;border-radius:6px;text-decoration:none;font-weight:500;transition:all .3s ease;}
+.village-about-btn:hover{background:darkred;transform:translateY(-2px);}
+
+/* Submenu */
+.sub-menu{display:flex;flex-direction:column;position:absolute;top:45px;background:var(--blue);border-radius:6px;padding:8px;gap:6px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity 0.35s ease, transform 0.35s ease;}
+.sub-menu.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+.sub-menu a{padding:6px 12px;background:var(--light-blue);border-radius:6px;}
+
+footer{background:var(--blue);color:white;text-align:center;padding:28px;margin-top:80px;font-size:.9rem;}
+
+/* Carousel */
+.carousel{overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;display:flex;padding:30px 0;}
+.carousel-track{display:flex;gap:28px;animation:scrollCarousel 40s linear infinite;}
+@keyframes scrollCarousel{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.carousel img{height:260px;border-radius:18px;scroll-snap-align:start;box-shadow:0 16px 40px rgba(0,0,0,.18);transition:transform 0.5s cubic-bezier(.22,1,.36,1),box-shadow 0.5s cubic-bezier(.22,1,.36,1);}
+.carousel img:hover{transform:scale(1.07);box-shadow:0 28px 70px rgba(0,0,0,.25);}
+@media(max-width:768px){
+  header{flex-direction:column;gap:12px;}
+  nav ul{flex-direction:column;}
+  .menu-toggle{display:block;}
+  nav ul.collapsed{display:none;}
+  .carousel img{height:210px;}
+  .carousel-track{animation:none;} 
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Butchers on the Green</h1>
+  <span class="menu-toggle">☰ Menu</span>
+  <nav>
+    <ul id="menu">
+      <li><a class="nav active" data-page="home">Home</a></li>
+      <li><a class="nav" data-page="about-green">About Us</a></li>
+      <li style="position:relative;">
+        <a class="nav" id="village-btn">Village Butchers ▼</a>
+        <div class="sub-menu" id="village-submenu">
+          <a class="nav" data-page="village">Village Butchers</a>
+          <a class="nav" data-page="about-village">About Village Butchers</a>
+        </div>
+      </li>
+      <li><a class="nav" data-page="contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <img class="green-logo show-logo" src="https://i.postimg.cc/Prgpbj68/0D1D3214_A524_4144_90BC_45DEE06BDCC4.png" alt="Butchers on the Green Logo">
+  <div class="hero" style="background:url('https://images.unsplash.com/photo-1604909053071-89d1a7f83d5e') center/cover;">
+    <h2>Traditional Craft · Friendly Faces · Trusted Quality</h2>
+  </div>
+  <p>At Butchers on the Green, we believe great food starts with great people. We’re proud to be a friendly, welcoming local butcher where customers feel comfortable asking questions, trying something new, and coming back week after week.</p>
+  <div class="grid">
+    <div class="card"><h3>🥩 Quality You Can Trust</h3><p>Carefully sourced meats, prepared with experience and pride.</p></div>
+    <div class="card"><h3>😊 Friendly Service</h3><p>A happy team who genuinely enjoy what we do.</p></div>
+    <div class="card"><h3>🔥 BBQ Specialists</h3><p>Expertly prepared BBQ packs, perfectly trimmed meat, and grilling tips for the best results at home.</p></div>
+  </div>
+  <h2 style="margin-top:70px;">Fresh From Our Counters</h2>
+  <div class="carousel">
+    <div class="carousel-track">
+      <img src="https://i.postimg.cc/024kD0y0/IMG_4795.jpg" alt="Fresh meat display">
+      <img src="https://i.postimg.cc/xT8jX4nn/IMG-4796.jpg" alt="Quality butcher cuts">
+      <img src="https://i.postimg.cc/Qtjhh6fr/IMG_4794.jpg" alt="Butcher display">
+      <img src="https://i.postimg.cc/g0FGBcR8/IMG_4797.jpg" alt="Hot cuts for display">
+      <img src="https://i.postimg.cc/MTpvZKGc/IMG_4292.jpg" alt="Turkey and roasts">
+      <img src="https://i.postimg.cc/pdZmtnPQ/IMG_3188.jpg" alt="Fresh meat display">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT GREEN -->
+<section id="about-green">
+  <h2>About Butchers on the Green</h2>
+  <p>Butchers on the Green is built on experience, enthusiasm, and a genuine love for traditional butchery. Our team brings together years of hands-on knowledge with a modern, approachable attitude — we take our craft seriously, but we never forget to keep things friendly and welcoming.</p>
+  <p>BBQ Pack Highlight: Ready-made packs for grills and barbecues, perfectly trimmed cuts, and helpful tips to make your BBQ shine.</p>
+</section>
+
+<!-- VILLAGE MAIN -->
+<section id="village" class="village">
+  <div class="village-logo-container show">
+    <img src="https://i.postimg.cc/FH0fDBq1/IMG_4283.jpg" alt="Village Butchers Logo">
+  </div>
+  <h2>Village Butchers</h2>
+  <a href="#" class="village-about-btn" onclick="showPage('about-village')">About Village Butchers</a>
+  <p>Village Butchers is a warm, welcoming shop at the heart of Brockenhurst, proudly serving the local community with traditional values and a friendly, personal approach.</p>
+  <div class="grid">
+    <div class="card"><h3>🏡 Community Focused</h3><p>We know our customers and enjoy building real relationships.</p></div>
+    <div class="card"><h3>🔪 Experienced & Skilled</h3><p>Classic butchery techniques with modern standards.</p></div>
+    <div class="card"><h3>🌳 Proudly Local</h3><p>Supporting the village and surrounding New Forest area.</p></div>
+  </div>
+</section>
+
+<!-- ABOUT VILLAGE -->
+<section id="about-village" class="village">
+  <h2>About Village Butchers</h2>
+  <p>Village Butchers Brockenhurst has been a cornerstone of the community for decades. Originally opened in the 1950s, the shop has always prided itself on traditional values, quality cuts, and a friendly atmosphere.</p>
+  <p>In 2025, Village Butchers was taken over by <strong>Alex Farr</strong>, an experienced butcher with modernistic ideas. Under Alex's guidance, the shop combines traditional techniques with innovative practices, ensuring the highest quality meat and a modern, welcoming experience for customers.</p>
+  <p>Whether you’re after hand-cut meats, personalized service, or expert advice for your next BBQ, Village Butchers aims to be your trusted local butcher with a fresh, contemporary approach.</p>
+  <p>Phone: 01590 624266<br>Address: 74 Brookley Road, Brockenhurst, Hampshire, UK, SO42 7RA</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Butchers on the Green</h3>
+      <p>3 Church Hill, Milford-On-Sea, Hampshire, UK, SO41 0QH<br>Phone: 01590 642136<br>Email: <a href="mailto:enquiries@butchersonthegreen.com">enquiries@butchersonthegreen.com</a></p>
+      <p>Opening Hours:<br>Mon–Fri: 7:30–16:00<br>Sat: 7:30–15:00<br>Sun: Closed</p>
+    </div>
+    <div class="card">
+      <h3>Village Butchers</h3>
+      <p>74 Brookley Road, Brockenhurst, Hampshire, UK, SO42 7RA<br>Phone: 01590 624266</p>
+      <p>Opening Hours:<br>Mon–Fri: 7:30–17:00<br>Sat: 7:30–16:00<br>Sun: Closed</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Butchers on the Green & Village Butchers · Friendly, Professional & Proudly Local
+</footer>
+
+<script>
+const navBtns=document.querySelectorAll('.nav[data-page]');
+const sections=document.querySelectorAll('section');
+
+function showPage(id){
+  sections.forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  // Close menu on mobile
+  if(window.innerWidth<=768){
+    menu.classList.add('collapsed');
+  }
+  // Hide village submenu if open
+  subMenu.classList.remove('show');
+}
+
+// Nav clicks
+navBtns.forEach(btn=>{
+  btn.onclick=()=>{
+    if(btn.id==='village-btn') return;
+    navBtns.forEach(b=>b.classList.remove('active'));
+    sections.forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.page).classList.add('active');
+
+    // Close mobile menu
+    if(window.innerWidth<=768){
+      menu.classList.add('collapsed');
+    }
+
+    subMenu.classList.remove('show');
+  }
+});
+
+// Mobile menu toggle
+const toggle=document.querySelector('.menu-toggle');
+const menu=document.getElementById('menu');
+toggle.onclick=()=>{menu.classList.toggle('collapsed');};
+
+// Village submenu toggle
+const villageBtn=document.getElementById('village-btn');
+const subMenu=document.getElementById('village-submenu');
+villageBtn.onclick=(e)=>{
+  e.stopPropagation();
+  subMenu.classList.toggle('show');
+};
+
+// Click outside closes submenu
+document.addEventListener('click',()=>{subMenu.classList.remove('show');});
+
+// Logo reveal
+window.addEventListener('load', ()=>{
+  document.querySelector('.green-logo').classList.add('show-logo');
+  document.querySelector('.village-logo-container').classList.add('show');
+});
+</script>
+</body>
+</html>
